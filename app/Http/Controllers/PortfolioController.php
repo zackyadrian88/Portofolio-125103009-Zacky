@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PesanMasuk;
+use App\Services\ExternalApiService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -10,12 +12,18 @@ use Illuminate\View\View;
 
 class PortfolioController extends Controller
 {
+    public function __construct(private readonly ExternalApiService $externalApi)
+    {
+    }
+
     public function index(): View
     {
         $profil = $this->getProfil();
+        $cuaca = $this->externalApi->getJakartaWeather();
 
         return view('index', [
             'profil' => $profil,
+            'cuaca' => $cuaca,
             'list_pendidikan' => $this->getOrderedRows('tbl_pendidikan', (int) $profil['id']),
             'list_pengalaman' => $this->getOrderedRows('tbl_pengalaman', (int) $profil['id']),
         ]);
@@ -39,6 +47,24 @@ class PortfolioController extends Controller
         return view('contact', [
             'profil' => $profil,
             'list_kontak' => $this->getOrderedRows('tbl_kontak', (int) $profil['id']),
+            'provinsi' => $this->externalApi->getProvinces(),
+        ]);
+    }
+
+    public function kota(string $idProvinsi): JsonResponse
+    {
+        return response()->json($this->externalApi->getRegencies($idProvinsi));
+    }
+
+    public function apiExplorer(): View
+    {
+        $profil = $this->getProfil();
+
+        return view('api-explorer', [
+            'profil' => $profil,
+            'cuaca' => $this->externalApi->getJakartaWeather(),
+            'list_portofolio' => $this->getOrderedRows('tbl_portofolio', (int) $profil['id']),
+            'list_skill' => $this->getOrderedRows('tbl_skill', (int) $profil['id']),
         ]);
     }
 
@@ -47,21 +73,25 @@ class PortfolioController extends Controller
         $validated = $request->validate([
             'nama' => ['required', 'string', 'max:150'],
             'email' => ['nullable', 'email', 'max:255'],
+            'provinsi' => ['nullable', 'string', 'max:120'],
+            'kota' => ['nullable', 'string', 'max:120'],
             'pesan' => ['required', 'string', 'max:5000'],
         ]);
 
-        DB::table('Pesan_masuk')->insert([
+        PesanMasuk::create([
             'nama' => $validated['nama'],
             'email' => $validated['email'] ?? null,
+            'provinsi' => $validated['provinsi'] ?? null,
+            'kota' => $validated['kota'] ?? null,
             'pesan' => $validated['pesan'],
-            'created_at' => now(),
-            'updated_at' => now(),
         ]);
 
         if ($request->expectsJson()) {
             return response()->json([
                 'message' => 'Pesan berhasil dikirim dan disimpan.',
                 'nama' => $validated['nama'],
+                'provinsi' => $validated['provinsi'] ?? null,
+                'kota' => $validated['kota'] ?? null,
             ], 201);
         }
 

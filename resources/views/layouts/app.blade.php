@@ -38,6 +38,9 @@
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}" @if(request()->routeIs('contact')) aria-current="page" @endif>Kontak</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('api.explorer') ? 'active' : '' }}" href="{{ route('api.explorer') }}" @if(request()->routeIs('api.explorer')) aria-current="page" @endif>API Explorer</a>
+                </li>
             </ul>
         </nav>
     </header>

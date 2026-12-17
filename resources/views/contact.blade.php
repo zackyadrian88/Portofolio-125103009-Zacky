@@ -63,6 +63,29 @@
                                 <input type="email" id="email" name="email" class="form-control" placeholder="email@contoh.com">
                             </div>
 
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="provinsi" class="form-label">Provinsi (API Wilayah)</label>
+                                    <select id="provinsi" name="provinsi" class="form-select">
+                                        @if (!empty($provinsi))
+                                            <option value="">Pilih provinsi</option>
+                                            @foreach ($provinsi as $p)
+                                                <option value="{{ $p['name'] }}" data-id="{{ $p['id'] }}">{{ $p['name'] }}</option>
+                                            @endforeach
+                                        @else
+                                            <option value="">Daftar provinsi tidak tersedia (API offline)</option>
+                                        @endif
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="kota" class="form-label">Kota / Kabupaten</label>
+                                    <select id="kota" name="kota" class="form-select" disabled>
+                                        <option value="">Pilih kota / kabupaten</option>
+                                    </select>
+                                </div>
+                            </div>
+
                             <div class="mb-4">
                                 <label for="pesan" class="form-label">Pesan <span class="text-danger">*</span></label>
                                 <textarea id="pesan" name="pesan" rows="5" class="form-control" placeholder="Tuliskan pesan Anda..."></textarea>

@@ -1,0 +1,258 @@
+{
+  "info": {
+    "name": "portofolio-zacky-api",
+    "description": "Postman Collection Praktikum Pertemuan 12 (API Pihak Ketiga & REST API Portofolio Laravel)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "portofolio_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Unit 1 - API Pihak Ketiga",
+      "item": [
+        {
+          "name": "GET Daftar Provinsi (Emsifa API)",
+          "request": {
+            "method": "GET",
+            "url": "https://emsifa.github.io/api-wilayah-indonesia/api/provinces.json"
+          }
+        },
+        {
+          "name": "GET Daftar Kota Aceh id=11 (Emsifa API)",
+          "request": {
+            "method": "GET",
+            "url": "https://emsifa.github.io/api-wilayah-indonesia/api/regencies/11.json"
+          }
+        },
+        {
+          "name": "GET Cuaca Jakarta (Open-Meteo API)",
+          "request": {
+            "method": "GET",
+            "url": "https://api.open-meteo.com/v1/forecast?latitude=-6.21&longitude=106.85&current=temperature_2m,wind_speed_10m"
+          }
+        },
+        {
+          "name": "GET Proxy Kota Lokal (/contact/kota/31)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/contact/kota/31"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unit 2 & 3 - REST API Portofolio",
+      "item": [
+        {
+          "name": "1. GET Semua Portofolio (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/portofolio"
+          }
+        },
+        {
+          "name": "2. GET Cari Portofolio ?search=Photomatics (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/portofolio?search=Photomatics"
+          }
+        },
+        {
+          "name": "3. GET Cari Portofolio Kosong ?search=TidakAda (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/portofolio?search=TidakAda"
+          }
+        },
+        {
+          "name": "4. GET Detail Portofolio ID=1 (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/portofolio/1"
+          }
+        },
+        {
+          "name": "5. GET Detail Portofolio Tidak Ada ID=9999 (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/portofolio/9999"
+          }
+        },
+        {
+          "name": "6. POST Tambah Portofolio Valid (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"judul\": \"Sistem Monitoring API\",\n  \"tahun\": \"2026\",\n  \"kategori\": \"Backend Engineering\",\n  \"deskripsi\": \"REST API Laravel dengan Eloquent Resource dan validasi JSON.\",\n  \"link_github\": \"https://github.com/zackyadrian88/Portofolio-125103009-Zacky\"\n}"
+            },
+            "url": "{{base_url}}/api/portofolio"
+          }
+        },
+        {
+          "name": "7. POST Tambah Portofolio Invalid (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"judul\": \"\",\n  \"tahun\": \"\"\n}"
+            },
+            "url": "{{base_url}}/api/portofolio"
+          }
+        },
+        {
+          "name": "8. PUT Update Portofolio (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kategori\": \"Database & API Engineering\"\n}"
+            },
+            "url": "{{base_url}}/api/portofolio/{{portofolio_id}}"
+          }
+        },
+        {
+          "name": "9. DELETE Hapus Portofolio (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/portofolio/{{portofolio_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unit 3 (Tantangan Opsional) - REST API Skills",
+      "item": [
+        {
+          "name": "GET Daftar Skills (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/skills"
+          }
+        },
+        {
+          "name": "GET Cari Skills ?search=Laravel (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/skills?search=Laravel"
+          }
+        },
+        {
+          "name": "POST Tambah Skill (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kategori\": \"API & Testing\",\n  \"nama_skill\": \"REST API, Laravel Sanctum, Postman\"\n}"
+            },
+            "url": "{{base_url}}/api/skills"
+          }
+        }
+      ]
+    }
+  ]
+}

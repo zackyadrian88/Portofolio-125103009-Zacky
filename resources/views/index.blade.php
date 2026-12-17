@@ -4,6 +4,28 @@
 
 @section('content')
     <section id="beranda" aria-labelledby="judul-beranda">
+        @if (!empty($cuaca))
+            <div class="weather-banner mb-4" role="status" aria-live="polite">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span>
+                        <strong>Cuaca {{ $cuaca['lokasi'] }} saat ini:</strong>
+                        {{ $cuaca['temperature'] }} {{ $cuaca['unit_temp'] }}
+                        @if ($cuaca['wind_speed'] !== null)
+                            &middot; Angin {{ $cuaca['wind_speed'] }} {{ $cuaca['unit_wind'] }}
+                        @endif
+                    </span>
+                    <span class="weather-source">Open-Meteo API</span>
+                </div>
+            </div>
+        @else
+            <div class="weather-banner weather-banner-offline mb-4" role="status">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span><strong>Cuaca Jakarta:</strong> Data cuaca tidak tersedia saat ini (mode cadangan offline).</span>
+                    <span class="weather-source">Open-Meteo API</span>
+                </div>
+            </div>
+        @endif
+
         <h1 id="judul-beranda" class="mb-4">Halo, saya {{ $profil['nama'] }}.</h1>
         <p class="lede mb-4">{{ $profil['headline'] }}</p>
         <div class="d-flex flex-wrap gap-3">
